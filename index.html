@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Document metadata, browser theme, and search preview description. -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0f172a" />
@@ -9,6 +10,7 @@
       content="Portfolio of MG Rakib, a software engineer crafting thoughtful digital experiences."
     />
     <title>MG Rakib - Software Engineer</title>
+    <!-- Load the page fonts early, then apply the portfolio styles. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -18,20 +20,29 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <!-- Decorative cursor-following glow; hidden from assistive technology. -->
     <div class="spotlight" aria-hidden="true"></div>
 
+    <!-- Two-column page layout: sticky profile/navigation and scrollable content. -->
     <div class="page-shell">
       <header class="sidebar">
         <div class="sidebar-main">
+          <!-- Profile image, name, and role link back to the About section. -->
           <a class="identity" href="#about" aria-label="Go to about section">
-            <span class="identity-name">Golam Rakib</span>
-            <span class="identity-role">Software Engineer</span>
+            <span class="profile-picture">
+              <img src="profile.svg" alt="Golam Rakib" />
+            </span>
+            <span class="identity-details">
+              <span class="identity-name">Golam Rakib</span>
+              <span class="identity-role">Software Engineer</span>
+            </span>
           </a>
 
           <p class="intro">
             I build accessible, fast, and thoughtfully designed digital experiences.
           </p>
 
+          <!-- In-page navigation; JavaScript marks the currently visible section. -->
           <nav class="navigation" aria-label="Primary navigation">
             <a class="nav-link active" href="#about">
               <span class="nav-line"></span>
@@ -60,6 +71,7 @@
           </nav>
         </div>
 
+        <!-- External social profiles and email contact shortcuts. -->
         <div class="social-links" aria-label="Social links">
           <a href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -80,6 +92,7 @@
       </header>
 
       <main class="content">
+        <!-- Short biography and highlighted technology names. -->
         <section id="about" class="section about-section">
           <p class="mobile-eyebrow">About</p>
           <p>
@@ -99,6 +112,7 @@
           </p>
         </section>
 
+        <!-- Work history and link to a full résumé. Reuse experience-card for entries. -->
         <section id="experience" class="section">
           <p class="mobile-eyebrow">Experience</p>
 
@@ -138,11 +152,12 @@
             </div>
           </a>
 
-          <a class="resume-link" href="#" target="_blank" rel="noreferrer">
+          <a class="resume-link" href="resume.html" target="_blank" rel="noreferrer">
             View Full Résumé <span aria-hidden="true">→</span>
           </a>
         </section>
 
+        <!-- Portfolio projects with decorative preview tiles and technology tags. -->
         <section id="projects" class="section">
           <p class="mobile-eyebrow">Projects</p>
 
@@ -201,6 +216,7 @@
           </a>
         </section>
 
+        <!-- Academic background, presented using the same card pattern as experience. -->
         <section id="education" class="section">
           <p class="mobile-eyebrow">Education</p>
 
@@ -222,6 +238,7 @@
           </a>
         </section>
 
+        <!-- Awards, recognition, and other career milestones. -->
         <section id="achievements" class="section">
           <p class="mobile-eyebrow">Achievements</p>
 
@@ -250,6 +267,7 @@
           </div>
         </section>
 
+        <!-- Professional certificates and their issuing organizations. -->
         <section id="certificates" class="section">
           <p class="mobile-eyebrow">Certificates</p>
 
@@ -276,6 +294,7 @@
           </a>
         </section>
 
+        <!-- Brief closing note at the end of the portfolio content. -->
         <footer class="footer">
           <p>
             Designed with care and built with HTML, CSS, and JavaScript.
@@ -284,6 +303,7 @@
       </main>
     </div>
 
+    <!-- Adds cursor spotlight behavior and active-section navigation tracking. -->
     <script src="script.js"></script>
   </body>
 </html>

@@ -1,7 +1,9 @@
+// Cache the decorative spotlight, navigation links, and sections to track.
 const spotlight = document.querySelector(".spotlight");
 const navLinks = [...document.querySelectorAll(".nav-link")];
 const sections = [...document.querySelectorAll("main section[id]")];
 
+// On devices with a precise pointer, move the glow to follow the cursor.
 window.addEventListener("pointermove", (event) => {
   if (window.matchMedia("(pointer: fine)").matches) {
     spotlight.style.opacity = "1";
@@ -10,8 +12,10 @@ window.addEventListener("pointermove", (event) => {
   }
 });
 
+// Observe section visibility so the sidebar highlights the current destination.
 const observer = new IntersectionObserver(
   (entries) => {
+    // Choose the visible section occupying the largest share of its observer area.
     const visible = entries
       .filter((entry) => entry.isIntersecting)
       .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
@@ -25,10 +29,12 @@ const observer = new IntersectionObserver(
       );
     });
   },
+  // Start updating near the middle of the viewport to avoid rapid nav changes.
   {
     rootMargin: "-20% 0px -55%",
     threshold: [0.05, 0.25, 0.5],
   }
 );
 
+// Register every identified content section with the visibility observer.
 sections.forEach((section) => observer.observe(section));

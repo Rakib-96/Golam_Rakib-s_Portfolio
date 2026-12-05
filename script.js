@@ -5,11 +5,20 @@ const sections = [...document.querySelectorAll("main section[id]")];
 
 // On devices with a precise pointer, move the glow to follow the cursor.
 window.addEventListener("pointermove", (event) => {
-  if (window.matchMedia("(pointer: fine)").matches) {
-    spotlight.style.opacity = "1";
-    spotlight.style.left = `${event.clientX}px`;
-    spotlight.style.top = `${event.clientY}px`;
+  if (!window.matchMedia("(pointer: fine)").matches) return;
+
+  const overProfilePicture =
+    event.target instanceof Element &&
+    event.target.closest(".profile-picture") !== null;
+
+  if (overProfilePicture) {
+    spotlight.style.opacity = "0";
+    return;
   }
+
+  spotlight.style.opacity = "1";
+  spotlight.style.left = `${event.clientX}px`;
+  spotlight.style.top = `${event.clientY}px`;
 });
 
 // Observe section visibility so the sidebar highlights the current destination.

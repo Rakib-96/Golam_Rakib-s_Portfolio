@@ -47,3 +47,36 @@ const observer = new IntersectionObserver(
 
 // Register every identified content section with the visibility observer.
 sections.forEach((section) => observer.observe(section));
+
+const certificateDialog = document.querySelector(".certificate-modal");
+const certificatePreview = certificateDialog.querySelector(".certificate-modal-image");
+const certificateDialogClose = certificateDialog.querySelector(".certificate-modal-close");
+
+document.querySelectorAll(".certificate-card").forEach((certificateLink) => {
+  certificateLink.addEventListener("click", (event) => {
+    event.preventDefault();
+
+    const thumbnail = certificateLink.querySelector(".certificate-thumbnail");
+    certificatePreview.src = certificateLink.href;
+    certificatePreview.alt = thumbnail.alt;
+    certificateDialog.showModal();
+  });
+});
+
+certificateDialogClose.addEventListener("click", () => certificateDialog.close());
+
+certificateDialog.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+
+  event.preventDefault();
+  certificateDialog.close();
+});
+
+certificateDialog.addEventListener("click", (event) => {
+  if (event.target === certificateDialog) certificateDialog.close();
+});
+
+certificateDialog.addEventListener("close", () => {
+  certificatePreview.removeAttribute("src");
+  certificatePreview.alt = "";
+});

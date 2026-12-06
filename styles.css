@@ -19,6 +19,20 @@ html {
   scroll-behavior: smooth;
 }
 
+html,
+body,
+.content,
+.certificate-modal {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.content::-webkit-scrollbar,
+.certificate-modal::-webkit-scrollbar {
+  display: none;
+}
+
 /* Establish the page's default typography, colors, and background. */
 body {
   margin: 0;
@@ -64,7 +78,7 @@ a {
 
 /* Center the portfolio and divide it into sidebar and main content columns. */
 .page-shell {
-  width: min(1180px, calc(100% - 96px));
+  width: min(1800px, calc(100% - 96px));
   margin: 0 auto;
   display: grid;
   grid-template-columns: 30% 70%;
@@ -75,7 +89,7 @@ a {
   position: sticky;
   top: 0;
   height: 100vh;
-  padding: 96px 0 64px;
+  padding: 64px 0 64px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -260,7 +274,7 @@ a {
 
 /* Add breathing room around the main article column. */
 .content {
-  padding: 96px 0 48px;
+  padding: 64px 0 48px;
 }
 
 /* Separate anchored content sections and account for sticky navigation. */
@@ -312,6 +326,72 @@ a {
   gap: 10px;
   padding: 20px 22px;
   margin: 0 -22px 12px;
+}
+
+.certificate-card {
+  grid-template-columns: 132px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+}
+
+.certificate-thumbnail {
+  display: block;
+  width: 100%;
+  height: 96px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 4px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.certificate-modal {
+  width: min(900px, calc(100vw - 48px));
+  max-width: none;
+  max-height: calc(100dvh - 64px);
+  margin: auto;
+  padding: 52px 16px 16px;
+  overflow: auto;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 12px;
+  background: #0b1325;
+  color: var(--white);
+}
+
+.certificate-modal::backdrop {
+  background: rgba(1, 13, 37, 0.88);
+  backdrop-filter: blur(6px);
+}
+
+.certificate-modal-image {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 128px);
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.certificate-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 50%;
+  background: #1d2d52;
+  color: var(--white);
+  font: inherit;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.certificate-modal-close:hover,
+.certificate-modal-close:focus-visible {
+  background: #26395f;
+  color: var(--teal);
 }
 
 .experience-intro {
@@ -794,6 +874,18 @@ a {
   /* Keep the image and identity text compact in the stacked layout. */
   .identity {
     gap: 16px;
+    width: 100%;
+  }
+
+  .sidebar-main {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 24px;
+  }
+
+  .navigation {
+    margin-top: 0;
   }
 
   /* Use a smaller name size on tablet screens. */
@@ -806,14 +898,10 @@ a {
     max-width: 500px;
   }
 
-  /* Hide the vertical navigation to save space; section labels remain in content. */
-  .navigation {
-    display: none;
-  }
-
   /* Separate the social links from the profile block. */
   .social-links {
-    margin-top: 32px;
+    align-self: center;
+    margin-top: 24px;
   }
 
   /* Reduce the gap above the main content after the sidebar. */
@@ -880,29 +968,31 @@ a {
     height: 100dvh;
     margin: 0;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(180px, 24vh) minmax(0, 1fr);
-    grid-template-rows: minmax(180px, 24dvh) minmax(0, 1fr);
+    grid-template-rows: minmax(180px, max-content) minmax(0, 1fr);
   }
 
   /* Keep the profile and navigation fixed in the top phone header. */
   .sidebar {
     position: relative;
     z-index: 20;
-    display: block;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
     height: 100%;
     min-height: 180px;
-    padding: 12px 12px 10px;
+    padding: 12px 12px 0;
     overflow: hidden;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
     border-bottom: 1px solid rgba(148, 163, 184, 0.18);
   }
 
   .sidebar-main {
     display: grid;
-    height: 100%;
+    height: auto;
     grid-template-columns: minmax(0, 0.89fr) minmax(0, 1.11fr);
     align-items: center;
     gap: 12px;
-    padding-bottom: 24px;
+    padding-bottom: 0;
   }
 
   .navigation {
@@ -915,8 +1005,8 @@ a {
 
   .nav-link {
     width: 100%;
-    gap: 6px;
-    font-size: 8px;
+    gap: 10px;
+    font-size: 9px;
     line-height: 1.15;
     letter-spacing: 0.08em;
     white-space: nowrap;
@@ -924,36 +1014,35 @@ a {
   }
 
   .nav-line {
-    flex: 0 0 18px;
-    width: 18px;
+    flex: 0 0 24px;
+    width: 24px;
     transition: flex-basis 180ms ease, background 180ms ease;
   }
 
   .nav-link.active .nav-line {
-    flex-basis: 28px;
+    flex-basis: 56px;
   }
 
   .nav-link.active {
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .social-links {
-    position: absolute;
-    left: 12px;
-    top: calc(50% + 62px);
-    gap: 7px;
-    margin: 0;
+    align-self: center;
+    gap: 12px;
+    margin: 12px 0 0;
+    padding-bottom: 12px;
   }
 
   .social-links a {
-    width: 16px;
-    height: 16px;
+    width: 24px;
+    height: 24px;
   }
 
   /* Size the profile to fit beside the compact phone navigation. */
   .profile-picture {
-    width: 76px;
-    height: 76px;
+    width: 88px;
+    height: 88px;
   }
 
   /* Keep the identity compact inside the fixed phone header. */
@@ -987,9 +1076,14 @@ a {
   .mobile-eyebrow {
     position: static;
     margin: 0 0 20px;
-    padding: 0;
-    background: none;
-    backdrop-filter: none;
+    padding: 12px 24px;
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(10px);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
 
   /* Use less vertical space between sections on small screens. */
@@ -1016,6 +1110,16 @@ a {
     padding: 16px 18px;
     margin-left: -18px;
     margin-right: -18px;
+  }
+
+  .certificate-card {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .certificate-thumbnail {
+    height: 72px;
   }
 
   /* Separate dates from their details in stacked layouts. */
